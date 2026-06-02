@@ -2,32 +2,168 @@
 <html>
 
 <head>
-    <title>Lesion AI</title>
+    <title>Lesion AI Workstation</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <h1>Lesion Boundary AI Desktop App</h1>
+    <div id="loginScreen" class="login-screen">
+        <div class="login-card">
+            <h1>SuperNova Login</h1>
+            <p>Select your role before entering the app.</p>
 
-    <input type="file" id="imageInput">
+            <label>User ID</label>
+            <input type="text" id="loginUserIdInput" placeholder="Example: reviewer_01">
 
-    <button id="predictButton">
-        Predict Lesion Boundary
-    </button>
+            <label>Role</label>
+            <select id="loginRoleSelect">
+                <option value="Sonologist">Sonologist</option>
+                <option value="Expert Reviewer">Expert Reviewer</option>
+            </select>
 
-    <br><br>
+            <button id="loginButton" class="case-button">
+                Enter SuperNova
+            </button>
+        </div>
+    </div>
 
-    <img id="preview"
-         width="300"
-         style="border:1px solid black;">
+    <div id="appShell" class="app-shell hidden">
 
-    <br><br>
+    <div class="toolbar">
 
-    <img id="resultImage"
-         width="300"
-         style="border:1px solid red;">
+        <button id="backButton" class="back-button">
+            ← Back
+        </button>
 
-    <p id="status"></p>
+        <input type="file" id="imageInput" accept=".jpg,.jpeg,.png,.dcm,.dicom,image/jpeg,image/png,application/dicom">
+
+        <button id="predictButton">
+            Predict
+        </button>
+
+        <button id="reviewUploadButton">
+            Upload
+        </button>
+
+        <button id="zoomInButton">
+            Zoom +
+        </button>
+
+        <button id="zoomOutButton">
+            Zoom -
+        </button>
+
+        <button id="resetZoomButton">
+            Reset
+        </button>
+
+        <button id="openReviewButton">
+            Open Review Window
+        </button>
+
+        <button id="annotationButton">
+            Annotation Mode
+        </button>
+
+        <label for="roleSelect">Role</label>
+        <select id="roleSelect">
+            <option value="Sonologist">Sonologist</option>
+            <option value="Expert Reviewer">Expert Reviewer</option>
+        </select>
+
+    </div>
+
+    <div class="main-container">
+
+        <div class="sidebar">
+
+            <h2 id="windowTitle">
+                Case Information
+            </h2>
+
+            <div id="caseMetadataForm" class="case-card">
+
+                <label for="patientIdInput">Patient ID</label>
+                <input type="text" id="patientIdInput" placeholder="Example: P-001">
+
+                <label for="ageInput">Age</label>
+                <input type="number" id="ageInput" placeholder="Example: 45">
+
+                <label for="genderInput">Gender</label>
+                <select id="genderInput">
+                    <option value="">Select gender</option>
+                    <option value="Female">Female</option>
+                    <option value="Male">Male</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="clinicalNotesInput">Clinical Notes</label>
+                <textarea id="clinicalNotesInput" placeholder="Clinical notes"></textarea>
+
+                <button id="saveCaseButton" class="case-button">
+                    Save Case Metadata
+                </button>
+
+            </div>
+
+            <div id="caseSummaryPanel" class="case-card summary-card">
+
+                <h3>Current Case</h3>
+
+                <p><strong>Patient ID:</strong> <span id="summaryPatientId">Not saved</span></p>
+
+                <p><strong>Age:</strong> <span id="summaryAge">-</span></p>
+
+                <p><strong>Gender:</strong> <span id="summaryGender">-</span></p>
+
+                <p><strong>Case ID:</strong> <span id="summaryCaseId">-</span></p>
+
+                <p><strong>Role:</strong> <span id="summaryRole">Sonologist</span></p>
+
+                <p><strong>Status:</strong> <span id="summaryStatus">Waiting</span></p>
+
+                <p><strong>Created:</strong> <span id="summaryCreatedAt">-</span></p>
+
+            </div>
+
+            <div class="case-card summary-card">
+                <h3>Overlay Controls</h3>
+                <label><input type="checkbox" id="contourToggle" checked> Contour</label>
+                <label><input type="checkbox" id="maskToggle"> Binary Mask</label>
+                <label><input type="checkbox" id="heatmapToggle"> Heatmap</label>
+            </div>
+
+            <div class="case-card summary-card">
+                <h3>Analysis Panel</h3>
+                <p><strong>Lesion Area:</strong> <span id="analysisArea">-</span></p>
+                <p><strong>Boundary Length:</strong> <span id="analysisBoundary">-</span></p>
+                <p><strong>Mean Confidence:</strong> <span id="analysisConfidence">-</span></p>
+                <p><strong>ECE:</strong> <span id="analysisEce">-</span></p>
+                <p><strong>Low Confidence:</strong> <span id="analysisLowSegments">-</span></p>
+            </div>
+
+        </div>
+
+        <div class="viewer">
+
+            <canvas
+                id="viewerCanvas"
+                width="700"
+                height="500">
+            </canvas>
+
+        </div>
+
+    </div>
+
+    <div class="status-bar">
+        <p id="status">
+            System Ready
+        </p>
+    </div>
+
+    </div>
 
     <script src="renderer.js"></script>
 

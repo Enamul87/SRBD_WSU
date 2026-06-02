@@ -1,0 +1,213 @@
+.hidden {
+    display: none !important;
+}
+
+.login-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f4f7fb;
+}
+
+.login-card {
+    width: 360px;
+    padding: 28px;
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.login-card h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.login-card p {
+    margin: 0 0 12px 0;
+    color: #5d6878;
+}
+
+.login-card input,
+.login-card select {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #cfd8e3;
+    font-size: 14px;
+}
+
+.app-shell {
+    min-height: 100vh;
+}
+
+cat > style.css <<'EOF'
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #1e1e1e;
+    color: white;
+}
+
+.toolbar {
+    height: 60px;
+    background-color: #2c2c2c;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    gap: 10px;
+    border-bottom: 1px solid #444;
+}
+
+.toolbar button {
+    padding: 10px 15px;
+    background-color: #3a3a3a;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.toolbar button:hover {
+    background-color: #505050;
+}
+
+.main-container {
+    display: flex;
+    height: calc(100vh - 100px);
+}
+
+.sidebar {
+    width: 250px;
+    background-color: #252526;
+    padding: 15px;
+    border-right: 1px solid #444;
+}
+
+.viewer {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #111;
+    overflow: hidden;
+}
+
+.viewer canvas {
+    border: 1px solid #666;
+    background-color: black;
+}
+
+.status-bar {
+    height: 40px;
+    background-color: #2c2c2c;
+    display: flex;
+    align-items: center;
+    padding-left: 15px;
+    border-top: 1px solid #444;
+}
+EOF
+
+
+
+
+
+EOFcat >> style.css <<'EOF'
+
+.back-button {
+    font-weight: bold;
+    min-width: 90px;
+    background-color: #444;
+}
+
+html,
+body {
+    background: #f5f5f5;
+    color: #111;
+}
+
+.toolbar,
+.main-container,
+.sidebar,
+.viewer,
+.status-bar {
+    opacity: 1 !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+}
+
+.toolbar {
+    background: #f2f2f2 !important;
+}
+
+.main-container,
+.sidebar {
+    background: #ffffff !important;
+    color: #111 !important;
+}
+
+.viewer {
+    background: #f7f7f7 !important;
+}
+
+.status-bar {
+    background: #f2f2f2 !important;
+    color: #111 !important;
+}
+
+#viewerCanvas {
+    background: #000;
+    opacity: 1 !important;
+    filter: none !important;
+}
+
+
+.case-card {
+    background: #ffffff;
+    border: 1px solid #dcdcdc;
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 14px;
+}
+
+.case-card label {
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 4px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.case-card input,
+.case-card select,
+.case-card textarea {
+    width: 100%;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #cccccc;
+    box-sizing: border-box;
+}
+
+.case-card textarea {
+    min-height: 70px;
+}
+
+.case-button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.summary-card p {
+    margin: 6px 0;
+    font-size: 14px;
+}
